@@ -57,6 +57,31 @@ jobs:
           printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$ANDROID_KEYSTORE_PATH"
           unset ANDROID_KEYSTORE_BASE64
 
+          # Pasted secrets often carry a trailing newline or spaces.
+          trim() { printf '%s' "$1" | tr -d '\r\n' | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//'; }
+          export ANDROID_KEYSTORE_PASSWORD="$(trim "$ANDROID_KEYSTORE_PASSWORD")"
+          export ANDROID_KEY_ALIAS="$(trim "$ANDROID_KEY_ALIAS")"
+          export ANDROID_KEY_PASSWORD="$(trim "$ANDROID_KEY_PASSWORD")"
+
+          # Report which secret is wrong before Gradle hides it behind a generic error.
+          if ! keytool -list -keystore "$ANDROID_KEYSTORE_PATH" -storepass:env ANDROID_KEYSTORE_PASSWORD >/dev/null 2>&1; then
+            echo "::error::Cannot open the keystore. Check ANDROID_KEYSTORE_BASE64 (base64 -w0 of the .jks) and ANDROID_KEYSTORE_PASSWORD."
+            exit 1
+          fi
+          if ! keytool -list -keystore "$ANDROID_KEYSTORE_PATH" -storepass:env ANDROID_KEYSTORE_PASSWORD -alias "$ANDROID_KEY_ALIAS" >/dev/null 2>&1; then
+            echo "::error::ANDROID_KEY_ALIAS is not in the keystore. Aliases present:"
+            keytool -list -keystore "$ANDROID_KEYSTORE_PATH" -storepass:env ANDROID_KEYSTORE_PASSWORD | grep -i 'PrivateKeyEntry' | cut -d, -f1 | sed 's/^/  - /'
+            exit 1
+          fi
+          check_store=$(mktemp -u "$RUNNER_TEMP/keycheck.XXXXXX")
+          if ! keytool -importkeystore -noprompt -srckeystore "$ANDROID_KEYSTORE_PATH" -srcalias "$ANDROID_KEY_ALIAS" \
+              -srcstorepass:env ANDROID_KEYSTORE_PASSWORD -srckeypass:env ANDROID_KEY_PASSWORD \
+              -destkeystore "$check_store" -deststoretype PKCS12 -deststorepass:env ANDROID_KEYSTORE_PASSWORD -destkeypass:env ANDROID_KEYSTORE_PASSWORD >/dev/null 2>&1; then
+            echo "::error::ANDROID_KEY_PASSWORD does not unlock key '$ANDROID_KEY_ALIAS'. For keystores made by modern keytool it equals ANDROID_KEYSTORE_PASSWORD."
+            exit 1
+          fi
+          rm -f "$check_store"
+
           ./gradlew --no-daemon bundleRelease assembleRelease
           bundle=app/build/outputs/bundle/release/app-release.aab
           LC_ALL=C jarsigner -verify "$bundle" | grep -F 'jar verified.'
