@@ -64,14 +64,19 @@ jobs:
         with:
           name: the-slice-ios-simulator
 
-      - name: Upload to Appetize
-        if: env.APPETIZE_API_TOKEN != '' && vars.APPETIZE_PUBLIC_KEY != ''
-        uses: appetizeio/github-action-appetize@2a2c772c74955925c1a7575fea8e4d58056f547d # v1.1.0
+      - name: Check Appetize configuration
         env:
           APPETIZE_API_TOKEN: ${{ secrets.APPETIZE_API_TOKEN }}
+          APPETIZE_PUBLIC_KEY: ${{ vars.APPETIZE_PUBLIC_KEY || secrets.APPETIZE_PUBLIC_KEY }}
+        run: |
+          test -n "$APPETIZE_API_TOKEN" || { echo "::error::APPETIZE_API_TOKEN secret is not set"; exit 1; }
+          test -n "$APPETIZE_PUBLIC_KEY" || { echo "::error::APPETIZE_PUBLIC_KEY variable or secret is not set"; exit 1; }
+
+      - name: Upload to Appetize
+        uses: appetizeio/github-action-appetize@2a2c772c74955925c1a7575fea8e4d58056f547d # v1.1.0
         with:
-          apiToken: ${{ env.APPETIZE_API_TOKEN }}
-          publicKey: ${{ vars.APPETIZE_PUBLIC_KEY }}
+          apiToken: ${{ secrets.APPETIZE_API_TOKEN }}
+          publicKey: ${{ vars.APPETIZE_PUBLIC_KEY || secrets.APPETIZE_PUBLIC_KEY }}
           appFile: ios-simulator.zip
           platform: ios
           note: The Slice iOS Simulator preview - ${{ github.sha }}
