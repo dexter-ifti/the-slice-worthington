@@ -1,5 +1,7 @@
 # 05 — Feature Roadmap
 
+> For current store requirements and repository status, use the [store deployment guide](./06-store-deployment-guide.md) and [review notes](./README.md#prior-report-review).
+
 > Context: The Slice is a single venue (5 Full Swing simulator bays, food and drinks, parties) in Worthington, OH. Booking and payment live in **Whoosh**. The app's job is to **get people to book, come back, and bring friends**.
 > Complexity: **S** (≤ 1 day) · **M** (2–4 days) · **L** (1–2 weeks) · **XL** (> 2 weeks / needs a backend).
 > Effort is engineer-hours and excludes content/design time from the owner.

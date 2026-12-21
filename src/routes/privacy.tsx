@@ -26,8 +26,8 @@ function Privacy() {
           or advertising trackers.
         </p>
         <p>
-          When you visit the web app, Vercel processes network information such as your IP address
-          to deliver the site.
+          When you visit the web app, our hosting provider (Vercel or Cloudflare) processes network
+          information such as your IP address to deliver the site.
         </p>
         <p>
           When you follow a link to book a bay, get directions, visit Instagram, or use our main

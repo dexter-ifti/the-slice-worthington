@@ -57,14 +57,17 @@ jobs:
           printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$ANDROID_KEYSTORE_PATH"
           unset ANDROID_KEYSTORE_BASE64
 
-          ./gradlew --no-daemon bundleRelease
+          ./gradlew --no-daemon bundleRelease assembleRelease
           bundle=app/build/outputs/bundle/release/app-release.aab
           LC_ALL=C jarsigner -verify "$bundle" | grep -F 'jar verified.'
+          apk=$(find app/build/outputs/apk/release -name '*.apk' | head -n 1)
+          "$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -n 1)/apksigner" verify "$apk"
 
           mkdir -p "$RUNNER_TEMP/slice-android-release"
           cp "$bundle" "$RUNNER_TEMP/slice-android-release/The-Slice.aab"
+          cp "$apk" "$RUNNER_TEMP/slice-android-release/The-Slice.apk"
           cd "$RUNNER_TEMP/slice-android-release"
-          sha256sum The-Slice.aab > SHA256SUMS
+          sha256sum The-Slice.aab The-Slice.apk > SHA256SUMS
 
       - name: Generate release SBOM
         run: npm sbom --package-lock-only --omit=dev --sbom-format cyclonedx > "$RUNNER_TEMP/slice-android-release/sbom.cdx.json"
@@ -75,3 +78,31 @@ jobs:
           name: the-slice-android-release
           path: ${{ runner.temp }}/slice-android-release/
           if-no-files-found: error
+
+  publish-demo-apk:
+    needs: build-android-release
+    runs-on: ubuntu-latest
+    environment: production
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: the-slice-android-release
+          path: release
+
+      - name: Publish the signed demo APK as a GitHub pre-release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: android-demo-${{ github.run_number }}
+        run: |
+          set -euo pipefail
+          cd release
+          sha256sum -c SHA256SUMS
+          gh release create "$TAG" The-Slice.apk SHA256SUMS sbom.cdx.json \
+            --target "$GITHUB_SHA" \
+            --prerelease \
+            --title "The Slice Android demo build $GITHUB_RUN_NUMBER" \
+            --notes "Release-signed demo APK for testing before Play Store launch. Verify the download with SHA256SUMS before installing."

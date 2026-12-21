@@ -1,5 +1,7 @@
 # 04 — Implementation Plan
 
+> For current store requirements and repository status, use the [store deployment guide](./06-store-deployment-guide.md) and [review notes](./README.md#prior-report-review).
+
 > Epics → tasks with estimates (engineer hours), priorities and dependencies. IDs are referenced from other docs.
 > Priority: **P0** blocks store submission · **P1** before GA · **P2** post-launch.
 > Total P0+P1 ≈ **118–170 h**, consistent with `PROJECT_ESTIMATE.md` (110–160 h).

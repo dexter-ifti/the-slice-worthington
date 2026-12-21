@@ -9,7 +9,10 @@ const IMAGES = {
   gather: "/media/slice-gather.jpg",
 };
 
-const shareImage = new URL(IMAGES.fun, "https://thesliceworthington.vercel.app").href;
+const shareImage = new URL(
+  IMAGES.fun,
+  import.meta.env["VITE_PUBLIC_SITE_URL"] || "https://thesliceworthington.vercel.app",
+).href;
 
 export const Route = createFileRoute("/about")({
   head: () => ({
