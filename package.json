@@ -11,6 +11,11 @@
     "build": "vite build",
     "build:dev": "vite build --mode development",
     "preview": "vite preview",
+    "build:workers": "vite build --mode workers",
+    "build:workers:preview": "vite build --mode workers-preview",
+    "preview:workers": "npm run build:workers:preview && wrangler dev --config .output-workers/server/wrangler.json",
+    "deploy:workers:preview": "npm run build:workers:preview && wrangler deploy --config .output-workers/server/wrangler.json",
+    "deploy:workers": "npm run build:workers && wrangler deploy --config .output-workers/server/wrangler.json",
     "lint": "eslint .",
     "format": "prettier --write .",
     "test": "vitest run",
@@ -68,7 +73,8 @@
     "typescript-eslint": "^8.56.1",
     "vite": "8.4.0",
     "vite-tsconfig-paths": "^6.0.2",
-    "vitest": "^4.1.10"
+    "vitest": "^4.1.10",
+    "wrangler": "4.173.1"
   },
   "version": "1.0.0"
 }

@@ -1,6 +1,9 @@
 node_modules
 dist
 .output
+.output-workers
+.vercel/
+.wrangler
 .vinxi
 pnpm-lock.yaml
 package-lock.json

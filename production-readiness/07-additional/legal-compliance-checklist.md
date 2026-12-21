@@ -1,28 +1,19 @@
 # Legal & Compliance Checklist
 
+> For current store declarations, policy URLs, and evidence to collect, use the [store submission worksheet](./store-submission-worksheet.md). The bundled privacy page now exists. The venue owner still needs to confirm the final published policy and its data-handling details.
+
 > ⚖️ This is an engineering-side checklist, **not legal advice**. Have counsel review the Privacy Policy and Terms before launch.
-> Business context assumed: a US (Ohio) small business with a single venue, distributing the app in the **US only** for v1. This should be confirmed (see the open questions in `../README.md`).
+> Working assumption for v1 is a single Ohio venue with US distribution. Confirm the regions with the venue owner. Sections 2 onward are retained from the November 2026 report and need revalidation before adoption.
 
-## 1. Required documents
+## 1. Privacy, support and terms for release
 
-| Doc | Status | Priority | Notes |
-|---|---|---|---|
-| **Privacy Policy** (public URL) | ❌ Missing | 🔴 Critical (stores reject without it) | Host on `thesliceworthington.com/privacy`. Link from the in-app info screen (E6.4) and both store listings. |
-| **Terms of Use** for the app/site | ❌ Missing | 🟠 High | Short: acceptable use, links to third-party services (Whoosh terms govern bookings), disclaimers, Ohio governing law |
-| **Support page / contact** | ⚠️ Partial (website contact form) | 🟠 High | Apple requires a working Support URL. Include an email address. |
-| **Cookie / tracking notice** (web) | n/a today | 🟡 Medium | Needed only if analytics sets cookies or identifiers. Prefer cookieless analytics. |
-| **Accessibility statement** | ❌ Missing | 🟡 Medium | Good practice for ADA risk. Include contact for accessibility issues. |
-| **Open-source licenses notice** | ❌ Missing | 🟡 Medium | See §4 |
+| Item | Current status | Release action |
+|---|---|---|
+| Public privacy policy | [Public policy](https://thesliceworthington.vercel.app/privacy) responds and the app includes a policy link under Contact. | Confirm the final public URL and owner-approved contents, then enter it in both stores. |
+| Support URL | [Venue contact page](https://www.thesliceworthington.com/contact-us) responds. | Verify it provides monitored contact details for app support and privacy requests. |
+| Terms and licenses | Apple supplies its standard EULA unless a custom one is provided. The current booking flow opens Whoosh. | Confirm venue membership, booking and cancellation terms at their point of use and verify distributed font, software and media licenses. |
 
-### Privacy Policy must cover (tailored to this app)
-- [ ] Who we are (legal entity, address `121 W. Wilson Bridge Road, Suite 140, Worthington, OH 43085`, contact email).
-- [ ] What the app collects **directly**: today nothing. After launch: crash diagnostics (Sentry), anonymous usage analytics, push token (if push).
-- [ ] What third parties receive when you use the app: **Whoosh** (bookings and payments, under its own policy), **Google** (Fonts, unless self-hosted; Maps), **Apple Maps**, **Webflow CDN** (images/video), **Instagram/Meta** (when opened), the hosting provider (Cloudflare/Vercel server logs).
-- [ ] Purpose and legal basis, retention periods, security measures.
-- [ ] User rights and how to exercise them (email), plus the response timeline.
-- [ ] Children: the app isn't directed to children under 13, and no personal data is knowingly collected from them.
-- [ ] No sale or sharing of personal information (CCPA wording, even if thresholds aren't met; it costs nothing and builds trust).
-- [ ] Changes-to-policy clause and effective date.
+Approve the policy with the venue owner using the final [data inventory](./store-submission-worksheet.md#data-inventory-to-confirm). Cover the app and web data flows, third-party booking and contact handoffs, retention and deletion, the responsible legal entity, and how users make a request. Review actual handling before including statements about children, tracking, sale or sharing. [Apple App Privacy](https://developer.apple.com/help/app-store-connect/reference/app-information/app-privacy/) · [Google user data policy](https://support.google.com/googleplay/android-developer/answer/10144311) · [Apple standard EULA](https://www.apple.com/legal/internet-services/itunes/dev/stdeula/)
 
 ## 2. Privacy regulations: applicability matrix
 

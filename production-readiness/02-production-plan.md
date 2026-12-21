@@ -1,5 +1,7 @@
 # 02 — Production Plan
 
+> For current store requirements and repository status, use the [store deployment guide](./06-store-deployment-guide.md) and [review notes](./README.md#prior-report-review).
+
 > Goal: take the current Capacitor + TanStack Start MVP to a **public Google Play and Apple App Store release** and a production web/PWA at `app.thesliceworthington.com` (target domain from `REQUIREMENTS.md:16`).
 >
 > Estimates assume **1 full-stack engineer (Capacitor/React) + part-time QA + owner/PM for content and accounts**, which matches the 110–160 h envelope in `PROJECT_ESTIMATE.md`. See the open questions in `README.md`.

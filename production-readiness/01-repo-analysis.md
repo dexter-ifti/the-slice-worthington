@@ -1,5 +1,7 @@
 # 01 — Repository Analysis
 
+> For current store requirements and repository status, use the [store deployment guide](./06-store-deployment-guide.md) and [review notes](./README.md#prior-report-review).
+
 > Snapshot: `main` @ `6e4dee7` ("copy: update homepage strapline"), analysed 2026-11-18.
 > Everything below was verified by reading the source and running `tsc`, `eslint`, `vitest`, `npm audit` and `npm outdated` locally unless marked **[UNVERIFIED]**.
 

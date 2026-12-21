@@ -9,7 +9,7 @@
 
 ### Android
 
-Once the release setup is complete, invited testers can install Android builds through Google Play internal testing.
+Until the app is on Google Play, download the latest release-signed demo APK from the repository's [Releases](../../releases) page (pre-releases named _The Slice Android demo build_). Check it against `SHA256SUMS` before installing. Once the release setup is complete, invited testers can install Android builds through Google Play internal testing.
 
 ### iOS
 
@@ -144,3 +144,18 @@ capacitor.config.ts  Capacitor configuration
 npm test
 npm run build
 ```
+
+## Cloudflare Workers deployment
+
+The Workers build uses Nitro's Cloudflare preset and writes its Wrangler configuration to
+`.output-workers/server/wrangler.json`. The existing web and Capacitor build commands continue to
+use their current targets.
+
+- `npm run preview:workers` builds the preview and runs it locally in Wrangler.
+- `npm run deploy:workers:preview` deploys the separate `the-slice-preview` Worker with
+  `X-Robots-Tag: noindex`.
+- `npm run deploy:workers` deploys the `the-slice` Worker. Set `VITE_PUBLIC_SITE_URL` to its public
+  HTTPS origin at build time so social previews use the right hostname.
+
+Use the Wrangler session for the intended Cloudflare account. Verify page loads, media, and
+response headers on the preview Worker before attaching the production domain.

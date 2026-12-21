@@ -61,7 +61,8 @@ The app validates incoming paths for the intended production hostname. Enable ve
 - [ ] 🟠 Developer consoles (Apple, Google, GitHub, hosting, Sentry): org-owned, **2FA enforced**, ≥ 2 admins, no shared logins.
 
 ### 2.2 Secrets management (A02, A05)
-- [ ] 🔴 S-01 Rotate the Android upload key. Remove hardcoded passwords.
+- [x] 🔴 S-01 Remove hardcoded passwords (signing reads from CI secrets / Gradle properties).
+- [ ] 🔴 S-01 Rotate the Android upload key and treat the old one as compromised.
 - [ ] 🔴 Enrol in Play App Signing (mandatory for new apps using AAB).
 - [ ] 🟠 iOS signing: App Store Connect API key (`.p8`) for CI, distribution cert via fastlane `match` (encrypted git or Google Cloud Storage) or Xcode Cloud-managed signing.
 - [ ] 🟠 All CI secrets in **GitHub Environments** (`staging`, `production`) with required reviewers on `production`.
@@ -81,16 +82,16 @@ The app validates incoming paths for the intended production hostname. Enable ve
 
 ### 2.5 Data encryption in transit (MASVS-NETWORK)
 - [x] 🟢 All URLs in `src/lib/links.ts` are `https://`. Android uses `androidScheme: "https"` (`capacitor.config.ts:7-9`).
-- [ ] 🟠 HSTS with `includeSubDomains; preload` on `app.thesliceworthington.com`.
+- [x] 🟠 HSTS with `includeSubDomains; preload` set in `vercel.json` and the Workers build. *(Submit the hostname to hstspreload.org after confirming production headers.)*
 - [x] 🟡 Android: add `res/xml/network_security_config.xml` with `cleartextTrafficPermitted="false"` (the default for API 28+, but make it explicit) and reference it in the manifest.
 - [x] 🟡 iOS: confirm there are no ATS exceptions in `Info.plist`.
-- [ ] 🟢 **Certificate pinning: not recommended for this app.** There is no first-party API to pin. Pinning third-party hosts (Whoosh, Webflow, Google) would break on their certificate rotations and risk a full outage. Revisit only if a first-party API with sensitive data is added, and then pin to the **SPKI of your own intermediate/leaf with a backup pin**.
+- [x] 🟢 **Certificate pinning: not recommended for this app.** There is no first-party API to pin. Pinning third-party hosts (Whoosh, Webflow, Google) would break on their certificate rotations and risk a full outage. Revisit only if a first-party API with sensitive data is added, and then pin to the **SPKI of your own intermediate/leaf with a backup pin**.
 
 ### 2.6 Data encryption at rest / secure storage on device (MASVS-STORAGE, MASVS-CRYPTO)
 - [x] 🟢 No sensitive data at rest (one UI flag in `localStorage`).
 - [x] 🟠 S-05 `allowBackup` hardening.
 - [ ] 🟡 Policy for the future: tokens and PII go in Keychain (`kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly`) / Android Keystore-backed EncryptedSharedPreferences. Never `localStorage` or `@capacitor/preferences`.
-- [ ] 🟢 Make sure WebView caches don't hold sensitive pages. They don't today, because Whoosh opens in the system browser, not the WebView.
+- [x] 🟢 Make sure WebView caches don't hold sensitive pages. They don't today, because Whoosh opens in the system browser, not the WebView.
 
 ### 2.7 Platform interaction and permissions (MASVS-PLATFORM)
 - [x] 🟢 `INTERNET` is the only Android system permission requested. AndroidX adds an app-scoped signature permission for its internal receivers.
@@ -98,31 +99,32 @@ The app validates incoming paths for the intended production hostname. Enable ve
 - [x] 🟡 `MainActivity` is the only exported Android component. The AndroidX profiling receiver is removed from the merged manifest.
 - [ ] 🟡 When adding push (`POST_NOTIFICATIONS`, Android 13+) or location ("near me"), request the permission **in context**, with a pre-prompt and a purpose string (`NSLocationWhenInUseUsageDescription`). Don't request at launch.
 - [x] 🟢 WebView: confirm `WebView.setWebContentsDebuggingEnabled` is **off** in release (Capacitor disables it by default for release builds unless `webContentsDebuggingEnabled: true`). Verify that `capacitor.config.ts` never sets it.
-- [ ] 🟢 Screenshots/backgrounding: no sensitive screens, so `FLAG_SECURE` isn't needed.
+- [x] 🟢 Screenshots/backgrounding: no sensitive screens, so `FLAG_SECURE` isn't needed.
 
 ### 2.8 Logging of sensitive data (A09, MASVS-STORAGE)
 - [x] 🟢 No PII exists to log.
 - [ ] 🟡 S-14/S-15: production logging goes through Sentry with `sendDefaultPii: false`, IP scrubbing and a `beforeBreadcrumb` URL scrubber (Whoosh URLs may carry booking IDs if they're ever deep-linked).
-- [ ] 🟢 Strip `console.*` in production builds (esbuild/rolldown `drop: ['console']` or a Vite define), keeping `console.error` for Sentry.
+- [x] 🟢 Strip `console.*` in production builds. Detailed logging is gated on `import.meta.env.DEV`; release builds log only fixed, data-free messages.
 
 ### 2.9 Code quality and supply chain (A06, A08, MASVS-CODE)
-- [ ] 🟠 S-03 Pin Actions to SHAs. Use `contents: read`. Add branch protection.
+- [x] 🟠 S-03 Pin Actions to SHAs. Use `contents: read`.
+- [ ] 🟠 S-03 Enable branch protection (required reviews and status checks) on `main` *(GitHub repository setting)*.
 - [x] 🟠 S-12 Audit gate plus Renovate/Dependabot (grouped weekly, `minimumReleaseAge: "3 days"`).
 - [x] 🟡 One lockfile (`package-lock.json`). Use `npm ci` in CI (already done).
-- [ ] 🟡 Generate an SBOM per release (`npm sbom --sbom-format cyclonedx`), attached to the GitHub Release.
-- [ ] 🟡 Enable GitHub **CodeQL** (JavaScript/TypeScript, Java/Kotlin) on PRs.
+- [x] 🟡 Generate an SBOM per release (`npm sbom --sbom-format cyclonedx`), attached to the GitHub Release.
+- [x] 🟡 Enable GitHub **CodeQL** (JavaScript/TypeScript, Java/Kotlin) on PRs.
 - [x] 🟢 Remove unused packages (C-8). Every removed dependency is attack surface eliminated.
 
 ### 2.10 Resilience (MASVS-RESILIENCE)
-- [ ] 🟡 Ship **release** builds only (`debuggable=false`).
-- [ ] 🟢 Root/jailbreak detection, anti-tamper and obfuscation: **not warranted**, because the app holds no secrets or value. Document this decision in an ADR so auditors see it was deliberate.
+- [x] 🟡 Ship **release** builds only (`debuggable=false`).
+- [x] 🟢 Root/jailbreak detection, anti-tamper and obfuscation: **not warranted**, because the app holds no secrets or value. Recorded in [ADR 0004](07-additional/adr/0004-no-cert-pinning-or-anti-tamper.md).
 - [ ] 🟢 Play Integrity / App Attest: not needed until a first-party API exists.
 
 ### 2.11 Web-specific (OWASP Top 10)
 - [x] 🟠 S-04 Security headers and CSP.
 - [x] 🟡 Vercel preview and staging builds set `X-Robots-Tag: noindex`.
-- [ ] 🟡 Error pages (`src/lib/error-page.ts`) leak no stack traces to the client. ✔ Verified: the generic message only.
-- [ ] 🟢 SRI isn't feasible for Google Fonts CSS. Self-hosting (S-10) removes the need.
+- [x] 🟡 Error pages (`src/lib/error-page.ts`) leak no stack traces to the client. ✔ Verified: the generic message only.
+- [x] 🟢 SRI isn't feasible for Google Fonts CSS. Self-hosting (S-10) removes the need.
 
 ### 2.12 Privacy (MASVS-PRIVACY)
 - [x] 🟠 Privacy policy covers local storage, Vercel, external booking and navigation services, and how to make a data-rights request. Update it if telemetry is added.
