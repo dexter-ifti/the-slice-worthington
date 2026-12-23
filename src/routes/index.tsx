@@ -1,11 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Globe, Share, PlusSquare, X } from "lucide-react";
+import { FileSignature, Globe, Share, PlusSquare, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import heroImg from "@/assets/hero-bay.jpg";
-import { BrandCta } from "@/components/brand-cta";
-import { HERO_VIDEO_MOBILE_URL, WEBSITE_URL, WHOOSH_BOOKING_URL } from "@/lib/links";
+import { BookBayCta } from "@/components/book-bay-cta";
+import { ExternalLink } from "@/components/external-link";
+import { HERO_VIDEO_MOBILE_URL, WAIVER_URL, WEBSITE_URL } from "@/lib/links";
 import { SiteHeader } from "@/components/site-header";
-import { isNativePlatform, openExternalUrl } from "@/lib/platform";
+import { isNativePlatform } from "@/lib/platform";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -28,6 +29,9 @@ export const Route = createFileRoute("/")({
   }),
   component: Home,
 });
+
+const secondaryLinkClass =
+  "flex h-12 touch-manipulation items-center justify-center gap-2 rounded-full border border-border text-sm font-medium text-foreground/75 transition-[transform,color] duration-150 ease-out hover:text-foreground active:scale-[0.97] md:border-white/30 md:text-white/85 md:hover:text-white";
 
 function useInstallHint() {
   const [show, setShow] = useState(false);
@@ -89,21 +93,15 @@ function Home() {
         </section>
 
         <div className="animate-rise mt-8 space-y-3" style={{ animationDelay: "240ms" }}>
-          <BrandCta href={WHOOSH_BOOKING_URL}>Book a Bay</BrandCta>
-          <a
-            href={WEBSITE_URL}
-            onClick={(event) => {
-              if (isNativePlatform()) {
-                event.preventDefault();
-                void openExternalUrl(WEBSITE_URL);
-              }
-            }}
-            target="_blank"
-            rel="noreferrer"
-            className="flex h-12 touch-manipulation items-center justify-center gap-2 rounded-full border border-border text-sm font-medium text-foreground/75 transition-[transform,color] duration-150 ease-out hover:text-foreground active:scale-[0.97] md:border-white/30 md:text-white/85 md:hover:text-white"
-          >
-            <Globe className="h-4 w-4" /> Visit our website
-          </a>
+          <BookBayCta />
+          <div className="grid grid-cols-2 gap-3">
+            <ExternalLink href={WAIVER_URL} className={secondaryLinkClass}>
+              <FileSignature className="h-4 w-4 shrink-0" /> Sign a waiver
+            </ExternalLink>
+            <ExternalLink href={WEBSITE_URL} className={secondaryLinkClass}>
+              <Globe className="h-4 w-4 shrink-0" /> Our website
+            </ExternalLink>
+          </div>
           <p className="pt-2 text-center text-xs tracking-[0.3em] text-muted-foreground uppercase md:text-white/70">
             Welcome to Approachable Golf ™️
           </p>

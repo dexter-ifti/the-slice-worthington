@@ -37,15 +37,38 @@ export async function openExternalUrl(url: string, target = "_blank"): Promise<v
   }
 }
 
+/** `dark` describes the content behind the status bar, so its text turns light. */
+export function setStatusBarAppearance(appearance: "dark" | "light") {
+  if (!isNativePlatform()) return;
+  const isDark = appearance === "dark";
+  void StatusBar.setStyle({ style: isDark ? Style.Dark : Style.Light }).catch(() => {});
+  void StatusBar.setBackgroundColor({ color: isDark ? "#000000" : "#FBFAF8" }).catch(() => {});
+}
+
+const backHandlers: Array<() => void> = [];
+
+/** Lets an open overlay take the Android back action before page navigation. */
+export function addBackHandler(handler: () => void): () => void {
+  backHandlers.push(handler);
+  return () => {
+    const index = backHandlers.indexOf(handler);
+    if (index !== -1) backHandlers.splice(index, 1);
+  };
+}
+
 export function setupNativeListeners(onNavigate?: (path: string) => void): () => void {
   if (!isNativePlatform()) return () => {};
 
-  void StatusBar.setStyle({ style: Style.Dark }).catch(() => {});
-  void StatusBar.setBackgroundColor({ color: "#000000" }).catch(() => {});
   void SplashScreen.hide({ fadeOutDuration: 300 }).catch(() => {});
 
   const backHandlerPromise = App.addListener("backButton", ({ canGoBack }) => {
     if (typeof window === "undefined") return;
+
+    const overlayHandler = backHandlers.at(-1);
+    if (overlayHandler) {
+      overlayHandler();
+      return;
+    }
 
     const isRoot = window.location.pathname === "/" || window.location.pathname === "";
     if (!isRoot && canGoBack) {

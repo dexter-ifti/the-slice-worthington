@@ -11,6 +11,7 @@ import {
 import { type ReactNode, useEffect } from "react";
 
 import appCss from "../styles.css?url";
+import { OfflineNotice } from "@/components/offline-notice";
 import { PwaRegister } from "@/components/pwa-register";
 import { setupNativeListeners } from "@/lib/platform";
 
@@ -144,6 +145,7 @@ function RootComponent() {
       <PwaRegister />
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
+      <OfflineNotice />
     </QueryClientProvider>
   );
 }

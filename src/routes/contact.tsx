@@ -1,8 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Globe, MapPin, MessageSquare } from "lucide-react";
+import { ExternalLink } from "@/components/external-link";
 import { PageShell } from "@/components/page-shell";
 import { ADDRESS, CONTACT_US_URL, MAPS_URL, WEBSITE_URL } from "@/lib/links";
-import { isNativePlatform, openExternalUrl } from "@/lib/platform";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -27,13 +27,6 @@ export const Route = createFileRoute("/contact")({
 });
 
 function Contact() {
-  const handleExternalLink = (url: string) => (event: React.MouseEvent<HTMLAnchorElement>) => {
-    if (isNativePlatform()) {
-      event.preventDefault();
-      void openExternalUrl(url);
-    }
-  };
-
   return (
     <PageShell>
       <h1 className="font-display text-4xl font-semibold">Questions? We’re All Ears.</h1>
@@ -43,11 +36,8 @@ function Contact() {
         from you.
       </p>
       <div className="mt-8 space-y-3">
-        <a
+        <ExternalLink
           href={CONTACT_US_URL}
-          onClick={handleExternalLink(CONTACT_US_URL)}
-          target="_blank"
-          rel="noreferrer"
           className="flex gap-4 rounded-2xl border border-border bg-card p-5"
         >
           <MessageSquare className="mt-1 h-6 w-6 text-primary" />
@@ -57,12 +47,9 @@ function Contact() {
               Contact form on thesliceworthington.com — we’ll follow up soon.
             </p>
           </div>
-        </a>
-        <a
+        </ExternalLink>
+        <ExternalLink
           href={MAPS_URL}
-          onClick={handleExternalLink(MAPS_URL)}
-          target="_blank"
-          rel="noreferrer"
           className="flex gap-4 rounded-2xl border border-border bg-card p-5"
         >
           <MapPin className="mt-1 h-6 w-6 text-primary" />
@@ -70,12 +57,9 @@ function Contact() {
             <p className="font-semibold">Visit us</p>
             <p className="text-sm text-muted-foreground">{ADDRESS}</p>
           </div>
-        </a>
-        <a
+        </ExternalLink>
+        <ExternalLink
           href={WEBSITE_URL}
-          onClick={handleExternalLink(WEBSITE_URL)}
-          target="_blank"
-          rel="noreferrer"
           className="flex gap-4 rounded-2xl border border-border bg-card p-5"
         >
           <Globe className="mt-1 h-6 w-6 text-primary" />
@@ -83,7 +67,7 @@ function Contact() {
             <p className="font-semibold">Website</p>
             <p className="text-sm text-muted-foreground">thesliceworthington.com</p>
           </div>
-        </a>
+        </ExternalLink>
       </div>
       <p className="mt-6 text-sm">
         <Link to="/privacy" className="font-semibold underline">

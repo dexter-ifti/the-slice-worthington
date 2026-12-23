@@ -1,14 +1,28 @@
 import { Link, useLocation } from "@tanstack/react-router";
-import { Calendar, CalendarDays, Flag, House, Info, Menu, Phone, Users, X } from "lucide-react";
+import {
+  Calendar,
+  CalendarDays,
+  FileSignature,
+  Flag,
+  House,
+  Info,
+  Menu,
+  Phone,
+  Users,
+  X,
+} from "lucide-react";
 import { useEffect, useState } from "react";
 import logo from "@/assets/logo.svg";
 import logoLight from "@/assets/logo-light.svg";
-import { WHOOSH_BOOKING_URL } from "@/lib/links";
-import { isNativePlatform, openExternalUrl } from "@/lib/platform";
+import { ExternalLink } from "@/components/external-link";
+import { getBookingUrl } from "@/lib/booking";
+import { WAIVER_URL } from "@/lib/links";
+import { addBackHandler, setStatusBarAppearance } from "@/lib/platform";
 
 const items = [
   { label: "Home", to: "/", icon: House },
-  { label: "Book a Bay", href: WHOOSH_BOOKING_URL, icon: Calendar, external: true },
+  { label: "Book a Bay", href: getBookingUrl(), icon: Calendar },
+  { label: "Sign a Waiver", href: WAIVER_URL, icon: FileSignature },
   { label: "Our Simulators", to: "/simulators", icon: Flag },
   { label: "Events", to: "/events", icon: CalendarDays },
   { label: "Memberships", to: "/memberships", icon: Users },
@@ -26,6 +40,16 @@ export function SiteHeader({ dark = false }: { dark?: boolean }) {
       document.body.style.overflow = "";
     };
   }, [open]);
+
+  useEffect(() => {
+    if (!open) return undefined;
+    return addBackHandler(() => setOpen(false));
+  }, [open]);
+
+  const darkStatusBar = dark && !open;
+  useEffect(() => {
+    setStatusBarAppearance(darkStatusBar ? "dark" : "light");
+  }, [darkStatusBar]);
 
   return (
     <>
@@ -73,27 +97,19 @@ export function SiteHeader({ dark = false }: { dark?: boolean }) {
             </button>
           </div>
 
-          <nav className="mt-10 flex flex-1 flex-col gap-1">
+          <nav className="mt-10 flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto">
             {items.map((item) =>
               "href" in item ? (
-                <a
+                <ExternalLink
                   key={item.label}
                   href={item.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  onClick={(event) => {
-                    setOpen(false);
-                    if (isNativePlatform()) {
-                      event.preventDefault();
-                      void openExternalUrl(item.href);
-                    }
-                  }}
+                  onClick={() => setOpen(false)}
                   className="flex touch-manipulation items-center gap-4 rounded-2xl px-4 py-4 text-lg font-medium transition-transform duration-150 ease-out active:scale-[0.98]"
                 >
                   <item.icon className="h-5 w-5" />
                   <span className="flex-1">{item.label}</span>
                   <span aria-hidden>›</span>
-                </a>
+                </ExternalLink>
               ) : (
                 <Link
                   key={item.label}
