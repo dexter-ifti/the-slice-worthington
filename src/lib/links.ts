@@ -6,7 +6,7 @@ export const WEBSITE_URL = "https://www.thesliceworthington.com";
 export const MEMBERSHIPS_URL = "https://www.thesliceworthington.com/memberships";
 export const CONTACT_US_URL = "https://www.thesliceworthington.com/contact-us";
 // Move both waiver pages by changing this origin (and `externalHosts` below).
-const WAIVER_ORIGIN = "https://slice-waiver.vercel.app";
+const WAIVER_ORIGIN = "https://the-slice-waiver.foxy-dev.workers.dev";
 export const WAIVER_URL = `${WAIVER_ORIGIN}/waiver`;
 export const GROUP_WAIVER_URL = `${WAIVER_ORIGIN}/group/new`;
 export const INSTAGRAM_URL = "https://www.instagram.com/thesliceworthington/";
@@ -16,7 +16,7 @@ export const ADDRESS = "121 W. Wilson Bridge Road, Suite 140, Worthington, Ohio 
 const externalHosts = new Set([
   "app.whoosh.io",
   "www.thesliceworthington.com",
-  "slice-waiver.vercel.app",
+  "the-slice-waiver.foxy-dev.workers.dev",
   "instagram.com",
   "www.instagram.com",
   "maps.app.goo.gl",
