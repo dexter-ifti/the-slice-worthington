@@ -4,11 +4,13 @@ import {
   CONTACT_US_URL,
   getAllowedExternalUrl,
   getAppLinkPath,
+  GROUP_WAIVER_URL,
   HERO_VIDEO_DESKTOP_URL,
   HERO_VIDEO_MOBILE_URL,
   INSTAGRAM_URL,
   MAPS_URL,
   MEMBERSHIPS_URL,
+  WAIVER_URL,
   WHOOSH_BOOKING_URL,
 } from "@/lib/links";
 
@@ -50,6 +52,8 @@ describe("Navigation URL validation", () => {
       INSTAGRAM_URL,
       MAPS_URL,
       MEMBERSHIPS_URL,
+      WAIVER_URL,
+      GROUP_WAIVER_URL,
     ]) {
       expect(getAllowedExternalUrl(url)?.href).toBe(url);
     }

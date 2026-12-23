@@ -1,8 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowUpRight, Cake, PartyPopper, Users } from "lucide-react";
+import { ArrowUpRight, Cake, FileSignature, PartyPopper, Users } from "lucide-react";
+import { ExternalLink } from "@/components/external-link";
 import { PageShell } from "@/components/page-shell";
-import { INSTAGRAM_URL } from "@/lib/links";
-import { isNativePlatform, openExternalUrl } from "@/lib/platform";
+import { GROUP_WAIVER_URL, INSTAGRAM_URL } from "@/lib/links";
 
 export const Route = createFileRoute("/events")({
   head: () => ({
@@ -49,23 +49,27 @@ function Events() {
           </li>
         ))}
       </ul>
+      <ExternalLink
+        href={GROUP_WAIVER_URL}
+        className="mt-6 flex gap-4 rounded-2xl border border-border bg-card p-5"
+      >
+        <FileSignature className="mt-1 h-6 w-6 shrink-0 text-primary" />
+        <div>
+          <p className="font-semibold">Coming with a group?</p>
+          <p className="text-sm text-muted-foreground">
+            Everyone who plays needs a waiver. Create one link to share with your group.
+          </p>
+        </div>
+      </ExternalLink>
       <p className="mt-6 text-sm text-muted-foreground">
-        Event dates and bookings will be announced closer to our opening in Fall 2026.
+        Follow us on Instagram for event dates and announcements.
       </p>
-      <a
+      <ExternalLink
         href={INSTAGRAM_URL}
-        onClick={(event) => {
-          if (isNativePlatform()) {
-            event.preventDefault();
-            void openExternalUrl(INSTAGRAM_URL);
-          }
-        }}
-        target="_blank"
-        rel="noreferrer"
         className="mt-4 inline-flex items-center gap-2 font-semibold text-primary"
       >
         Follow Along on Instagram <ArrowUpRight className="h-4 w-4" />
-      </a>
+      </ExternalLink>
     </PageShell>
   );
 }

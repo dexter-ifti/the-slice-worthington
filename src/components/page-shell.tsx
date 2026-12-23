@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
-import { BrandCta, type BrandCtaVariant } from "@/components/brand-cta";
+import { BookBayCta } from "@/components/book-bay-cta";
+import type { BrandCtaVariant } from "@/components/brand-cta";
 import { SiteHeader } from "@/components/site-header";
-import { WHOOSH_BOOKING_URL } from "@/lib/links";
 import { cn } from "@/lib/utils";
 
 interface PageShellProps {
@@ -31,9 +31,7 @@ export function PageShell({
           {bookingCtaHelper && (
             <p className="mb-2 text-center text-sm text-muted-foreground">{bookingCtaHelper}</p>
           )}
-          <BrandCta href={WHOOSH_BOOKING_URL} variant={bookingCtaVariant}>
-            Book a Bay
-          </BrandCta>
+          <BookBayCta variant={bookingCtaVariant} />
         </div>
       </div>
     </main>

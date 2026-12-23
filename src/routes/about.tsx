@@ -21,13 +21,13 @@ export const Route = createFileRoute("/about")({
       {
         name: "description",
         content:
-          "Approachable Golf in Worthington, Ohio: simulator golf, great pizza and a laid-back vibe. Opening Fall 2026.",
+          "Approachable Golf in Worthington, Ohio: simulator golf, great pizza and a laid-back vibe.",
       },
       { property: "og:title", content: "About The Slice" },
       {
         property: "og:description",
         content:
-          "Approachable Golf in Worthington, Ohio: simulator golf, great pizza and a laid-back vibe. Opening Fall 2026.",
+          "Approachable Golf in Worthington, Ohio: simulator golf, great pizza and a laid-back vibe.",
       },
       { property: "og:type", content: "website" },
       { property: "og:image", content: shareImage },

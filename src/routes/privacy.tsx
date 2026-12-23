@@ -36,6 +36,11 @@ function Privacy() {
           under their own privacy policies.
         </p>
         <p>
+          Waivers and group waiver links open on The Slice’s separate waiver website. It collects
+          the details you enter there, such as your name, contact details, date of birth and
+          signature. The apps do not receive or store them.
+        </p>
+        <p>
           For privacy questions or to make a request about your data, use our{" "}
           <Link to="/contact" className="font-semibold underline">
             contact page

@@ -1,8 +1,8 @@
 import { ArrowRight } from "lucide-react";
 import type { AnchorHTMLAttributes, MouseEvent, ReactNode } from "react";
+import { handleExternalClick } from "@/lib/external-navigation";
 import { getAllowedExternalUrl } from "@/lib/links";
 import { cn } from "@/lib/utils";
-import { isNativePlatform, openExternalUrl } from "@/lib/platform";
 
 const ease = "ease-[cubic-bezier(0.65,0,0.35,1)]";
 const roll = `transition-transform duration-300 ${ease} motion-reduce:transition-none`;
@@ -26,10 +26,7 @@ export function BrandCta({
   const linkHref = href && /^\/(?![/\\])[^\\\s]*$/.test(href) ? href : externalUrl;
   const handleClick = (event: MouseEvent<HTMLAnchorElement>) => {
     onClick?.(event);
-    if (!event.defaultPrevented && externalUrl && isNativePlatform()) {
-      event.preventDefault();
-      void openExternalUrl(externalUrl);
-    }
+    if (!event.defaultPrevented && externalUrl) handleExternalClick(event, externalUrl);
   };
 
   return (
