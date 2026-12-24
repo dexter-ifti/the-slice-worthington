@@ -9,7 +9,8 @@ android {
         applicationId "com.thesliceworthington.app"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 1
+        // The release workflow passes its run number, because Play accepts each code only once.
+        versionCode((System.getenv('ANDROID_VERSION_CODE') ?: '1').toInteger())
         versionName "1.0.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {

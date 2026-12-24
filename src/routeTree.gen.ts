@@ -13,7 +13,9 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as EventsRouteImport } from './routes/events'
+import { Route as LicensesRouteImport } from './routes/licenses'
 import { Route as MembershipsRouteImport } from './routes/memberships'
+import { Route as PlanRouteImport } from './routes/plan'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as SimulatorsRouteImport } from './routes/simulators'
 
@@ -37,9 +39,19 @@ const EventsRoute = EventsRouteImport.update({
   path: '/events',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LicensesRoute = LicensesRouteImport.update({
+  id: '/licenses',
+  path: '/licenses',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MembershipsRoute = MembershipsRouteImport.update({
   id: '/memberships',
   path: '/memberships',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlanRoute = PlanRouteImport.update({
+  id: '/plan',
+  path: '/plan',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyRoute = PrivacyRouteImport.update({
@@ -58,7 +70,9 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
   '/events': typeof EventsRoute
+  '/licenses': typeof LicensesRoute
   '/memberships': typeof MembershipsRoute
+  '/plan': typeof PlanRoute
   '/privacy': typeof PrivacyRoute
   '/simulators': typeof SimulatorsRoute
 }
@@ -67,7 +81,9 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
   '/events': typeof EventsRoute
+  '/licenses': typeof LicensesRoute
   '/memberships': typeof MembershipsRoute
+  '/plan': typeof PlanRoute
   '/privacy': typeof PrivacyRoute
   '/simulators': typeof SimulatorsRoute
 }
@@ -77,7 +93,9 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
   '/events': typeof EventsRoute
+  '/licenses': typeof LicensesRoute
   '/memberships': typeof MembershipsRoute
+  '/plan': typeof PlanRoute
   '/privacy': typeof PrivacyRoute
   '/simulators': typeof SimulatorsRoute
 }
@@ -88,7 +106,9 @@ export interface FileRouteTypes {
     | '/about'
     | '/contact'
     | '/events'
+    | '/licenses'
     | '/memberships'
+    | '/plan'
     | '/privacy'
     | '/simulators'
   fileRoutesByTo: FileRoutesByTo
@@ -97,7 +117,9 @@ export interface FileRouteTypes {
     | '/about'
     | '/contact'
     | '/events'
+    | '/licenses'
     | '/memberships'
+    | '/plan'
     | '/privacy'
     | '/simulators'
   id:
@@ -106,7 +128,9 @@ export interface FileRouteTypes {
     | '/about'
     | '/contact'
     | '/events'
+    | '/licenses'
     | '/memberships'
+    | '/plan'
     | '/privacy'
     | '/simulators'
   fileRoutesById: FileRoutesById
@@ -116,7 +140,9 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   ContactRoute: typeof ContactRoute
   EventsRoute: typeof EventsRoute
+  LicensesRoute: typeof LicensesRoute
   MembershipsRoute: typeof MembershipsRoute
+  PlanRoute: typeof PlanRoute
   PrivacyRoute: typeof PrivacyRoute
   SimulatorsRoute: typeof SimulatorsRoute
 }
@@ -151,11 +177,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EventsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/licenses': {
+      id: '/licenses'
+      path: '/licenses'
+      fullPath: '/licenses'
+      preLoaderRoute: typeof LicensesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/memberships': {
       id: '/memberships'
       path: '/memberships'
       fullPath: '/memberships'
       preLoaderRoute: typeof MembershipsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/plan': {
+      id: '/plan'
+      path: '/plan'
+      fullPath: '/plan'
+      preLoaderRoute: typeof PlanRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy': {
@@ -180,7 +220,9 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   ContactRoute: ContactRoute,
   EventsRoute: EventsRoute,
+  LicensesRoute: LicensesRoute,
   MembershipsRoute: MembershipsRoute,
+  PlanRoute: PlanRoute,
   PrivacyRoute: PrivacyRoute,
   SimulatorsRoute: SimulatorsRoute,
 }

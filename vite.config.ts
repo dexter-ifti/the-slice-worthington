@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { readdir, readFile, writeFile } from "node:fs/promises";
+import { readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { defineConfig } from "vite";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
@@ -79,6 +79,8 @@ export default defineConfig(({ mode }) => {
           async handler({ environments }) {
             const output = environments["client"]?.config.build.outDir;
             if (!output) throw new Error("Missing native client output directory");
+            // Only the mobile hero video is used, so keep the desktop one out of the apps.
+            await rm(join(output, "media/hero-desktop.mp4"), { force: true });
             const entries = await readdir(output, { recursive: true, withFileTypes: true });
 
             // React hoists resource hints and stylesheets ahead of the shell's meta tag.
