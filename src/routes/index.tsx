@@ -1,6 +1,15 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { FileSignature, Globe, Share, PlusSquare, X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import {
+  CalendarCheck,
+  FileSignature,
+  Globe,
+  Pause,
+  Play,
+  PlusSquare,
+  Share,
+  X,
+} from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import heroImg from "@/assets/hero-bay.jpg";
 import { BookBayCta } from "@/components/book-bay-cta";
 import { ExternalLink } from "@/components/external-link";
@@ -54,6 +63,15 @@ function useInstallHint() {
 
 function Home() {
   const { show, dismiss } = useInstallHint();
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [videoPaused, setVideoPaused] = useState(false);
+
+  const toggleVideo = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (video.paused) void video.play().catch(() => {});
+    else video.pause();
+  };
 
   return (
     <main className="relative flex min-h-[100dvh] flex-col overflow-hidden bg-background md:bg-black">
@@ -62,6 +80,9 @@ function Home() {
           <SiteHeader dark />
         </div>
         <video
+          ref={videoRef}
+          onPlay={() => setVideoPaused(false)}
+          onPause={() => setVideoPaused(true)}
           className="hero-video absolute inset-0 h-full w-full object-cover"
           autoPlay
           muted
@@ -74,6 +95,18 @@ function Home() {
           <source src={HERO_VIDEO_MOBILE_URL} type="video/mp4" />
         </video>
         <div className="hero-scrim absolute inset-0" />
+        <button
+          type="button"
+          onClick={toggleVideo}
+          aria-label={videoPaused ? "Play background video" : "Pause background video"}
+          className="absolute right-4 bottom-4 grid size-11 place-items-center rounded-full bg-black/60 text-white motion-reduce:hidden"
+        >
+          {videoPaused ? (
+            <Play aria-hidden className="size-5" />
+          ) : (
+            <Pause aria-hidden className="size-5" />
+          )}
+        </button>
       </div>
 
       <div className="relative mx-auto flex w-full max-w-md flex-1 flex-col px-6 pt-8 pb-safe md:min-h-[100dvh] md:pt-0">
@@ -94,6 +127,9 @@ function Home() {
 
         <div className="animate-rise mt-8 space-y-3" style={{ animationDelay: "240ms" }}>
           <BookBayCta />
+          <Link to="/plan" className={secondaryLinkClass}>
+            <CalendarCheck className="h-4 w-4 shrink-0" /> Plan your visit
+          </Link>
           <div className="grid grid-cols-2 gap-3">
             <ExternalLink href={WAIVER_URL} className={secondaryLinkClass}>
               <FileSignature className="h-4 w-4 shrink-0" /> Sign a waiver

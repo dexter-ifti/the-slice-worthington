@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { PageShell } from "@/components/page-shell";
 
 const IMAGES = {
@@ -90,14 +90,6 @@ const testimonials = [
 
 function About() {
   const [testimonialIndex, setTestimonialIndex] = useState(0);
-
-  useEffect(() => {
-    const timer = window.setInterval(() => {
-      setTestimonialIndex((current) => (current + 1) % testimonials.length);
-    }, 5000);
-
-    return () => window.clearInterval(timer);
-  }, []);
 
   const moveTestimonial = (direction: -1 | 1) => {
     setTestimonialIndex(

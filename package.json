@@ -18,6 +18,7 @@
     "deploy:workers": "npm run build:workers && wrangler deploy --config .output-workers/server/wrangler.json",
     "lint": "eslint .",
     "format": "prettier --write .",
+    "licenses": "node scripts/generate-licenses.mjs",
     "test": "vitest run",
     "test:watch": "vitest",
     "cap:build": "npm run build -- --mode native && cap copy android",

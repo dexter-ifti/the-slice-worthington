@@ -1,6 +1,6 @@
 # Production readiness for The Slice
 
-Start with the [Google Play and App Store release guide](./06-store-deployment-guide.md), the [store submission worksheet](./07-additional/store-submission-worksheet.md), and the [release and rollback checklist](./07-additional/release-checklist-and-rollback.md). The guides assume a free US launch focused on iPhone and Android phones, pending the venue owner's approval.
+Track launch progress with the [Google Play and App Store checklists](./08-store-launch-checklists.md). For detail, use the [Google Play and App Store release guide](./06-store-deployment-guide.md), the [store submission worksheet](./07-additional/store-submission-worksheet.md), and the [release and rollback checklist](./07-additional/release-checklist-and-rollback.md). The guides assume a free US launch focused on iPhone and Android phones, pending the venue owner's approval.
 
 ## Prior report review
 

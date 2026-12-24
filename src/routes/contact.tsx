@@ -1,8 +1,16 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Globe, MapPin, MessageSquare } from "lucide-react";
+import { Globe, Mail, MapPin, MessageSquare, Phone } from "lucide-react";
 import { ExternalLink } from "@/components/external-link";
 import { PageShell } from "@/components/page-shell";
-import { ADDRESS, CONTACT_US_URL, MAPS_URL, WEBSITE_URL } from "@/lib/links";
+import {
+  ADDRESS,
+  CONTACT_EMAIL,
+  CONTACT_PHONE,
+  CONTACT_US_URL,
+  LEGAL_ENTITY,
+  MAPS_URL,
+  WEBSITE_URL,
+} from "@/lib/links";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -36,11 +44,31 @@ function Contact() {
         from you.
       </p>
       <div className="mt-8 space-y-3">
+        <a
+          href={`mailto:${CONTACT_EMAIL}`}
+          className="flex gap-4 rounded-2xl border border-border bg-card p-5"
+        >
+          <Mail className="mt-1 h-6 w-6 shrink-0 text-primary" />
+          <div className="min-w-0">
+            <p className="font-semibold">Email us</p>
+            <p className="text-sm break-words text-muted-foreground">{CONTACT_EMAIL}</p>
+          </div>
+        </a>
+        <a
+          href={`tel:+1-${CONTACT_PHONE}`}
+          className="flex gap-4 rounded-2xl border border-border bg-card p-5"
+        >
+          <Phone className="mt-1 h-6 w-6 shrink-0 text-primary" />
+          <div className="min-w-0">
+            <p className="font-semibold">Call us</p>
+            <p className="text-sm break-words text-muted-foreground">{CONTACT_PHONE}</p>
+          </div>
+        </a>
         <ExternalLink
           href={CONTACT_US_URL}
           className="flex gap-4 rounded-2xl border border-border bg-card p-5"
         >
-          <MessageSquare className="mt-1 h-6 w-6 text-primary" />
+          <MessageSquare className="mt-1 h-6 w-6 shrink-0 text-primary" />
           <div>
             <p className="font-semibold">Drop us a message</p>
             <p className="text-sm text-muted-foreground">
@@ -52,7 +80,7 @@ function Contact() {
           href={MAPS_URL}
           className="flex gap-4 rounded-2xl border border-border bg-card p-5"
         >
-          <MapPin className="mt-1 h-6 w-6 text-primary" />
+          <MapPin className="mt-1 h-6 w-6 shrink-0 text-primary" />
           <div>
             <p className="font-semibold">Visit us</p>
             <p className="text-sm text-muted-foreground">{ADDRESS}</p>
@@ -62,7 +90,7 @@ function Contact() {
           href={WEBSITE_URL}
           className="flex gap-4 rounded-2xl border border-border bg-card p-5"
         >
-          <Globe className="mt-1 h-6 w-6 text-primary" />
+          <Globe className="mt-1 h-6 w-6 shrink-0 text-primary" />
           <div>
             <p className="font-semibold">Website</p>
             <p className="text-sm text-muted-foreground">thesliceworthington.com</p>
@@ -73,7 +101,11 @@ function Contact() {
         <Link to="/privacy" className="font-semibold underline">
           Privacy policy
         </Link>
+        <Link to="/licenses" className="ml-6 font-semibold underline">
+          Open-source licenses
+        </Link>
       </p>
+      <p className="mt-4 text-sm text-muted-foreground">© 2026 {LEGAL_ENTITY}</p>
     </PageShell>
   );
 }

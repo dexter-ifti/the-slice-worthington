@@ -1,6 +1,7 @@
 import { Link, useLocation } from "@tanstack/react-router";
 import {
   Calendar,
+  CalendarCheck,
   CalendarDays,
   FileSignature,
   Flag,
@@ -11,7 +12,7 @@ import {
   Users,
   X,
 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { type KeyboardEvent, useEffect, useRef, useState } from "react";
 import logo from "@/assets/logo.svg";
 import logoLight from "@/assets/logo-light.svg";
 import { ExternalLink } from "@/components/external-link";
@@ -22,6 +23,7 @@ import { addBackHandler, setStatusBarAppearance } from "@/lib/platform";
 const items = [
   { label: "Home", to: "/", icon: House },
   { label: "Book a Bay", href: getBookingUrl(), icon: Calendar },
+  { label: "Plan Your Visit", to: "/plan", icon: CalendarCheck },
   { label: "Sign a Waiver", href: WAIVER_URL, icon: FileSignature },
   { label: "Our Simulators", to: "/simulators", icon: Flag },
   { label: "Events", to: "/events", icon: CalendarDays },
@@ -33,6 +35,8 @@ const items = [
 export function SiteHeader({ dark = false }: { dark?: boolean }) {
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -43,8 +47,32 @@ export function SiteHeader({ dark = false }: { dark?: boolean }) {
 
   useEffect(() => {
     if (!open) return undefined;
-    return addBackHandler(() => setOpen(false));
+    const menuButton = menuButtonRef.current;
+    closeButtonRef.current?.focus();
+    const removeBackHandler = addBackHandler(() => setOpen(false));
+    return () => {
+      removeBackHandler();
+      menuButton?.focus();
+    };
   }, [open]);
+
+  const handleMenuKeys = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (event.key === "Escape") {
+      setOpen(false);
+      return;
+    }
+    if (event.key !== "Tab") return;
+    const controls = event.currentTarget.querySelectorAll<HTMLElement>("a[href], button");
+    const first = controls[0];
+    const last = controls[controls.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last?.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first?.focus();
+    }
+  };
 
   const darkStatusBar = dark && !open;
   useEffect(() => {
@@ -75,7 +103,10 @@ export function SiteHeader({ dark = false }: { dark?: boolean }) {
           )}
         </Link>
         <button
+          ref={menuButtonRef}
           onClick={() => setOpen(true)}
+          aria-haspopup="dialog"
+          aria-expanded={open}
           aria-label="Open menu"
           className={`rounded-full p-2 transition-colors hover:text-primary ${dark ? "text-white" : "text-foreground"}`}
         >
@@ -85,6 +116,10 @@ export function SiteHeader({ dark = false }: { dark?: boolean }) {
 
       {open && (
         <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Menu"
+          onKeyDown={handleMenuKeys}
           className="menu-panel animate-rise fixed inset-0 z-50 flex flex-col px-6 pt-safe pb-safe"
           style={{ animationDuration: "0.25s" }}
         >
@@ -92,7 +127,12 @@ export function SiteHeader({ dark = false }: { dark?: boolean }) {
             <div>
               <img src={logo} alt="The Slice Worthington" className="h-16 w-auto" />
             </div>
-            <button onClick={() => setOpen(false)} aria-label="Close menu" className="p-2">
+            <button
+              ref={closeButtonRef}
+              onClick={() => setOpen(false)}
+              aria-label="Close menu"
+              className="p-2"
+            >
               <X className="h-6 w-6" />
             </button>
           </div>

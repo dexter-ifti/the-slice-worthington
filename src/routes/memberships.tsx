@@ -1,8 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Check } from "lucide-react";
 import { BrandCta } from "@/components/brand-cta";
+import { ExternalLink } from "@/components/external-link";
 import { PageShell } from "@/components/page-shell";
-import { MEMBERSHIPS_URL } from "@/lib/links";
+import { MEMBERSHIP_TERMS_URL, MEMBERSHIPS_URL } from "@/lib/links";
 
 export const Route = createFileRoute("/memberships")({
   head: () => ({
@@ -49,6 +50,12 @@ function Memberships() {
         <BrandCta href={MEMBERSHIPS_URL} target="_blank" rel="noreferrer" className="mt-8">
           Join Founders Club
         </BrandCta>
+        <ExternalLink
+          href={MEMBERSHIP_TERMS_URL}
+          className="mt-3 flex min-h-11 items-center justify-center text-sm font-semibold underline"
+        >
+          Membership terms
+        </ExternalLink>
       </div>
     </PageShell>
   );
