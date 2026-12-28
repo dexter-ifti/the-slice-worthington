@@ -118,7 +118,9 @@ jobs:
           name: the-slice-android-release
           path: release
 
-      - name: Publish the signed demo APK as a GitHub pre-release
+      # The shared /android link (vercel.json) downloads The-Slice.apk from the latest release.
+      # GitHub never treats a pre-release as the latest, so keep this a normal release.
+      - name: Publish the signed demo APK as the latest GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
@@ -129,6 +131,41 @@ jobs:
           sha256sum -c SHA256SUMS
           gh release create "$TAG" The-Slice.apk SHA256SUMS sbom.cdx.json \
             --target "$GITHUB_SHA" \
-            --prerelease \
+            --latest \
             --title "The Slice Android demo build $GITHUB_RUN_NUMBER" \
             --notes "Release-signed demo APK for testing before Play Store launch. Verify the download with SHA256SUMS before installing."
+
+  publish-android-preview:
+    name: Update Android Appetize preview
+    needs: build-android-release
+    runs-on: ubuntu-latest
+    environment: staging
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: the-slice-android-release
+          path: release
+
+      # Without a public key, Appetize creates a new app with a new link.
+      - name: Upload to Appetize
+        id: appetize
+        uses: appetizeio/github-action-appetize@2a2c772c74955925c1a7575fea8e4d58056f547d # v1.1.0
+        with:
+          apiToken: ${{ secrets.APPETIZE_API_TOKEN }}
+          publicKey: ${{ vars.APPETIZE_ANDROID_PUBLIC_KEY }}
+          appFile: release/The-Slice.apk
+          platform: android
+          note: The Slice Android demo build ${{ github.run_number }} - ${{ github.sha }}
+
+      - name: Report the preview link
+        env:
+          SAVED_KEY: ${{ vars.APPETIZE_ANDROID_PUBLIC_KEY }}
+          PUBLIC_KEY: ${{ steps.appetize.outputs.publicKey }}
+        run: |
+          set -euo pipefail
+          : "${PUBLIC_KEY:?Appetize did not return a public key}"
+          echo "Android preview: https://appetize.io/app/$PUBLIC_KEY" | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ -z "$SAVED_KEY" ]; then
+            echo "::warning::Set the repository variable APPETIZE_ANDROID_PUBLIC_KEY to $PUBLIC_KEY, or the next release creates another app and link."
+          fi
