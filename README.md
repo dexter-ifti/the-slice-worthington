@@ -4,6 +4,7 @@
 
 [![Web App](https://img.shields.io/badge/Web_App-Live-02C5FB?style=for-the-badge&logo=google-chrome&logoColor=black)](https://thesliceworthington.vercel.app/)
 [![Android App](https://img.shields.io/badge/Download-Android_App-3DDC84?style=for-the-badge&logo=android&logoColor=black)](https://thesliceworthington.vercel.app/android)
+[![Android Preview](https://img.shields.io/badge/Test-Android_on_Appetize-111111?style=for-the-badge&logo=android&logoColor=white)](https://appetize.io/app/nvnxfsmuzfo4ddkhqcq3x55rzi)
 [![iOS Preview](https://img.shields.io/badge/Test-iOS_on_Appetize-111111?style=for-the-badge&logo=apple&logoColor=white)](https://appetize.io/app/pqc77gleqagn4gekgm3y4v64v4)
 
 ## Download and test
@@ -13,6 +14,8 @@
 **[Download The Slice for Android](https://thesliceworthington.vercel.app/android)**
 
 This link always downloads the newest version, so it never needs to change when a new build is released. Open it on an Android phone, tap the downloaded file, and allow installs from your browser if Android asks. A new version installs over the old one.
+
+No Android phone? **[Open The Slice Android Preview](https://appetize.io/app/nvnxfsmuzfo4ddkhqcq3x55rzi)** to try the app in your browser.
 
 Older builds and their `SHA256SUMS` checksums are on the [Releases](../../releases) page. The link is a redirect in `vercel.json`. Point it at the Google Play listing once the app is published.
 
@@ -98,11 +101,12 @@ The workflow can be started from:
 GitHub → Actions → iOS Simulator Preview → Run workflow
 ```
 
-The Appetize upload reads both values from the GitHub `staging` environment.
+The Appetize uploads read these repository settings. Each variable holds the key at the end of that app's preview link, so changing one changes which link gets updated. **Android Release** updates the Android preview.
 
 ```text
 Secret:   APPETIZE_API_TOKEN
-Variable: APPETIZE_PUBLIC_KEY
+Variable: APPETIZE_PUBLIC_KEY           (iOS)
+Variable: APPETIZE_ANDROID_PUBLIC_KEY   (Android)
 ```
 
 ## Repository security
@@ -141,6 +145,8 @@ capacitor.config.ts  Capacitor configuration
 - [The Slice website](https://www.thesliceworthington.com/)
 - [Whoosh booking](https://app.whoosh.io/patron/club/the-slice/agenda/simulators/today)
 - [Instagram](https://www.instagram.com/thesliceworthington/)
+- [Android app download](https://thesliceworthington.vercel.app/android)
+- [Android Appetize preview](https://appetize.io/app/nvnxfsmuzfo4ddkhqcq3x55rzi)
 - [iOS Appetize preview](https://appetize.io/app/pqc77gleqagn4gekgm3y4v64v4)
 
 ## Tests
