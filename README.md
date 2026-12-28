@@ -3,13 +3,18 @@
 > Approachable golf, multisport games, great food, and a laid-back vibe in Worthington.
 
 [![Web App](https://img.shields.io/badge/Web_App-Live-02C5FB?style=for-the-badge&logo=google-chrome&logoColor=black)](https://thesliceworthington.vercel.app/)
+[![Android App](https://img.shields.io/badge/Download-Android_App-3DDC84?style=for-the-badge&logo=android&logoColor=black)](https://thesliceworthington.vercel.app/android)
 [![iOS Preview](https://img.shields.io/badge/Test-iOS_on_Appetize-111111?style=for-the-badge&logo=apple&logoColor=white)](https://appetize.io/app/pqc77gleqagn4gekgm3y4v64v4)
 
 ## Download and test
 
 ### Android
 
-Until the app is on Google Play, download the latest release-signed demo APK from the repository's [Releases](../../releases) page (pre-releases named _The Slice Android demo build_). Check it against `SHA256SUMS` before installing. Once the release setup is complete, invited testers can install Android builds through Google Play internal testing.
+**[Download The Slice for Android](https://thesliceworthington.vercel.app/android)**
+
+This link always downloads the newest version, so it never needs to change when a new build is released. Open it on an Android phone, tap the downloaded file, and allow installs from your browser if Android asks. A new version installs over the old one.
+
+Older builds and their `SHA256SUMS` checksums are on the [Releases](../../releases) page. The link is a redirect in `vercel.json`. Point it at the Google Play listing once the app is published.
 
 ### iOS
 

@@ -1,6 +1,13 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "tanstack-start",
+  "redirects": [
+    {
+      "source": "/android",
+      "destination": "https://github.com/dexter-ifti/the-slice-worthington/releases/latest/download/The-Slice.apk",
+      "permanent": false
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",
